@@ -34,3 +34,10 @@ Steps to make $${\color{red}l \color{orange}i \color{yellow}l \color{green}l \co
    ``` 
 7. Have fun!
 
+
+
+<h2>Keeping Up With Updates</h2>
+I will continue to update this project, trying to fix bugs and add new features. While you can always just redownload any new/edited project files, git provides some helpful command line tools for managing updates! This will require a little bit more terminal savvy than the steps above, so if you need help, watch this video
+() 
+        or 
+If you know me personally, call me! I’m always happy to provide some IT help.

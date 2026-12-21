@@ -1,6 +1,6 @@
 <h1 align="center">
-  How to Run LillyBot9000!
-  <sub><sub><sub><sub><sub><sub><br>naming credit goes to Cecil &lt;3</sub></sub></sub></sub></sub></sub>
+  How to Run LillyBot9000!<br>
+  <sub><sub>naming credit goes to Cecil &lt;3</sub></sub>
 </h1>
 
 A warm welcome to my friends who may have never even opened a terminal before!

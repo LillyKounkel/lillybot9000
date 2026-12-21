@@ -1,10 +1,15 @@
-<h1 align="center">How to Run!</h1>
+<h1 align="center">How to Run LillyBot9000!</h1>
+<sub>naming credit goes to Cecil<3</sub>
 A warm welcome to my friends who may have never even opened a terminal before!
 
 Steps to make $${\color{red}l \color{orange}i \color{yellow}l \color{green}l \color{blue}y \color{purple}b \color{red}o \color{orange}t \color{yellow}9 \color{green}0\color{blue}0\color{purple}0}$$ work
+
 1. Open **WindowsPowershell** on Windows, or **Terminal** for MacOS
 2. Make sure you have **Python** installed on your computer.
-      - type "python --version" and hit enter
+      - run this command:
+   ```
+   python --version
+   ```
         - if there is an error, download python from here: https://www.python.org/downloads/
         - if the terminal prints Python followed by a few numbers, you're ready to go!
 4. Download this project from github (click the green **Code** button above, and select-> **Download ZIP**) and unzip the folder wherever you like.

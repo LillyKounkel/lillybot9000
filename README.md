@@ -6,26 +6,27 @@ Steps to make $${\color{red}l \color{orange}i \color{yellow}l \color{green}l \co
 
 1. Open **WindowsPowershell** on Windows, or **Terminal** for MacOS
 2. Make sure you have **Python** installed on your computer.
-      - run this command:
-   ```
-   python --version
-   ```
-        - if there is an error, download python from here: https://www.python.org/downloads/
-        - if the terminal prints Python followed by a few numbers, you're ready to go!
-4. Download this project from github (click the green **Code** button above, and select-> **Download ZIP**) and unzip the folder wherever you like.
-5. Now, you will either
+   - Run this command in your terminal:
+     ```bash
+     python --version
+     ```
+   - If there is an error, [download Python here](https://www.python.org/downloads/).
+   - If the terminal prints `Python` followed by a few numbers (e.g., `Python 3.15.3`), you're ready to go!
+
+3. Download this project from github (click the green **Code** button above, and select-> **Download ZIP**) and unzip the folder wherever you like.
+4. Now, you will either
      - Open your terminal (or Command Prompt / PowerShell) inside the unzipped folder.
     or
      - Navigate your terminal to the directory containing the now unzipped files by using the commands in these tutorials!
         - Windows: https://medium.com/@marwanmagdyhawash/windows-terminal-basics-navigating-the-command-line-a15b89a2eba8
         - Mac: https://medium.com/@harrison.hardin/a-beginners-guide-to-navigating-terminal-a034aed6e4f 
-6. From here, run this command to install the required libraries:
+5. From here, run this command to install the required libraries:
    ```
    pip install -r requirements.txt
    ```
-7. Start the program:
+6. Start the program:
    ```
    python lb9000_main.py
    ``` 
-8. Have fun!
+7. Have fun!
 

@@ -1,19 +1,26 @@
 <h1 align="center">How to Run!</h1>
-welcome my to my friends who may have never even opened a terminal before!
+A warm welcome to my friends who may have never even opened a terminal before!
 
+Steps to make $${\color{red}l \color{orange}i \color{yellow}l \color{green}l \color{blue}y \color{purple}b \color{red}o \color{orange}t \color{yellow}9 \color{green}0\color{blue}0\color{purple}0}$$ work
 1. Open **WindowsPowershell** on Windows, or **Terminal** for MacOS
 2. Make sure you have **Python** installed on your computer.
       - type "python --version" and hit enter
-      - if there is an error, download python from here: https://www.python.org/downloads/
-      - if it says Python followed by a few numbers, you're ready to go!
-4. Download this project (click the green **Code** button above select-> **Download ZIP**) and unzip the folder.
-5. Either
-     Open your terminal (or Command Prompt / PowerShell) inside the unzipped folder.
-6. Run this command to install the required libraries:
+        - if there is an error, download python from here: https://www.python.org/downloads/
+        - if the terminal prints Python followed by a few numbers, you're ready to go!
+4. Download this project from github (click the green **Code** button above, and select-> **Download ZIP**) and unzip the folder wherever you like.
+5. Now, you will either
+     - Open your terminal (or Command Prompt / PowerShell) inside the unzipped folder.
+    or
+     - Navigate your terminal to the directory containing the now unzipped files by using the commands in these tutorials!
+        - Windows: https://medium.com/@marwanmagdyhawash/windows-terminal-basics-navigating-the-command-line-a15b89a2eba8
+        - Mac: https://medium.com/@harrison.hardin/a-beginners-guide-to-navigating-terminal-a034aed6e4f 
+6. From here, run this command to install the required libraries:
    ```
    pip install -r requirements.txt
    ```
 7. Start the program:
-   ```bash
-   python main.py
    ```
+   python lb9000_main.py
+   ``` 
+8. Have fun!
+

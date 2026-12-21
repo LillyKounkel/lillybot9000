@@ -71,7 +71,7 @@ class PhotoAppUi:
             command=self.bl.range_handler)
 
         # button for selecting file to edit
-        self.button_open_image = Button(self.root, text='open image', command=self.on_open_image,
+        self.button_open_image = Button(self.root, text='open image', command=self.bl.open_image,
                                         bg='pink', fg='white')
 
         # save frame and included pieces
@@ -80,7 +80,11 @@ class PhotoAppUi:
             self.entry_box_save = Entry(parent, width=30, font=("Arial", 12))
             self.entry_box_save.grid(row=0, column=0)
 
-            self.button_quit = Button(parent, text='Save Image As: {filename}.png', command=self.on_save)
+            self.button_quit = Button(
+                parent, 
+                text='Save Image As: {filename}.png', 
+                command=lambda: self.bl.save_img(self.entry_box_save.get())
+            )
             self.button_quit.grid(row=1, column=0)
 
             self.button_apply = Button(parent, text="apply changes", command=self.bl.apply_changes)
@@ -193,17 +197,6 @@ class PhotoAppUi:
     # ------------------------------------------------------------------
     def on_slider_entry_submit(self, event):
         self.bl.slider_entry_submit(self.entry_box_slider.get())
-
-    def on_open_image(self):
-        path = askopenfilename()
-        if path:
-            self.bl.open_image(path)
-
-    def on_save(self):
-        if self.bl.save_img(self.entry_box_save.get()):
-            self.entry_box_save.delete(0, 'end')
-        else:
-            self.save_fail_handler()
 
     # ------------------------------------------------------------------
     # methods the business logic calls back into

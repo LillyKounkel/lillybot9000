@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 import numpy as np
-
+from tkinter import filedialog
 from PIL import Image, ImageOps
 
 from src.pixel_funcs import pf_handler
@@ -28,9 +28,9 @@ class ToolSpec:
     """Everything the app needs to know about a tool, in one place."""
     func: Optional[str]            # name of the pf_handler method (None = no per-pixel op)
     control: str = NO_CONTROL      # NO_CONTROL, SLIDER or RANGE
-    rgb: bool = False
     slider_min: int = 0
     slider_max: int = 255
+    rgb: bool = False
     grayscale: bool = False        # convert image to "L" before applying
     remix: bool = False            # show the "remix" button (random tools)
     lib: str = "pil"
@@ -69,7 +69,7 @@ class bl_handler:
         self.pf = pf_handler()
 
         self.tool = DEFAULT_TOOL
-        self.output_img = None
+        self.output_img = None 
 
         # undo/redo: list of committed images, plus index of the current one
         self._history = []
@@ -151,24 +151,33 @@ class bl_handler:
 
     # ---------- files ----------
 
-    def open_image(self, path):
-        img = Image.open(path)
-        img = ImageOps.exif_transpose(img)
-        img.thumbnail(MAX_DISPLAY_SIZE, Image.Resampling.LANCZOS)
+    def open_image(self):
+        path = filedialog.askopenfilename()
+        if path:
+            img = Image.open(path)
+            img = ImageOps.exif_transpose(img)
+            img.thumbnail(MAX_DISPLAY_SIZE, Image.Resampling.LANCZOS)
 
-        self._history = [img]
-        self._history_idx = 0
-        self.output_img = None
-        self.ui_object.update_disp_img(img)
+            self._history = [img]
+            self._history_idx = 0
+            self.output_img = None
+            self.ui_object.update_disp_img(img)
 
     def save_img(self, filename):
-        """Returns True if saved, False if there was nothing to save."""
         if self.output_img is None:
-            return False
+            return
 
-        for directory in SAVE_DIRECTORIES:
-            self.output_img.save(directory / f"{filename}.png", format="PNG", compress_level=0)
-        return True
+        try:
+            with open("user_save_dirs.txt", "r", encoding="utf-8") as file:
+                for directory in file.read().split():
+                    self.output_img.save(directory + "/" + f"{filename}.png", format="PNG", compress_level=0)
+
+        except FileNotFoundError:
+            path = filedialog.askdirectory()
+            if path:
+                with open("user_save_dirs.txt", "w", encoding="utf-8") as file:
+                    file.write(f"{path}")
+                    self.output_img.save(path + "/" + f"{filename}.png", format="PNG", compress_level=0)
 
     # ---------- history ----------
 

@@ -1,5 +1,8 @@
-<h1 align="center">How to Run LillyBot9000!</h1>
-<sub>naming credit goes to Cecil<3</sub>
+<h1 align="center">
+  How to Run LillyBot9000!<br>
+  <sub>naming credit goes to Cecil &lt;3</sub>
+</h1>
+
 A warm welcome to my friends who may have never even opened a terminal before!
 
 Steps to make $${\color{red}l \color{orange}i \color{yellow}l \color{green}l \color{blue}y \color{purple}b \color{red}o \color{orange}t \color{yellow}9 \color{green}0\color{blue}0\color{purple}0}$$ work

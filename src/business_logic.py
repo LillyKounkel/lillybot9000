@@ -30,7 +30,8 @@ class ToolSpec:
     control: str = NO_CONTROL      # NO_CONTROL, SLIDER or RANGE
     slider_min: int = 0
     slider_max: int = 255
-    rgb: bool = False
+    rgbr: bool = False
+    rgbs: bool = False
     grayscale: bool = False        # convert image to "L" before applying
     remix: bool = False            # show the "remix" button (random tools)
     lib: str = "pil"
@@ -51,11 +52,11 @@ TOOL_SPECS = {
     "color_chunk": ToolSpec("chunk", SLIDER, 2, 63),
     "invert":      ToolSpec("invert"),
     "BW":          ToolSpec(None, grayscale=True),
-    "iso_channel": ToolSpec("iso_channel", NO_CONTROL, rgb=True, lib="np"),
-    "u_randfill":  ToolSpec("u_randfill", RANGE, remix=True, rgb=True, lib="np"),
-    "u_randmove":  ToolSpec("u_randmove", SLIDER, remix=True, rgb=True, lib="np"), 
+    "iso_channel": ToolSpec("iso_channel", NO_CONTROL, rgbs=True, lib="np"),
+    "u_randfill":  ToolSpec("u_randfill", RANGE, remix=True, rgbr=True, lib="np"),
+    "u_randmove":  ToolSpec("u_randmove", NO_CONTROL, remix=True, rgbr=True, lib="np"), 
     "deinterleave": ToolSpec("deinterleave", SLIDER, 1, 128, lib="np"),
-    "interleave":  ToolSpec("interleave", SLIDER, 1, 128, lib="np"),
+    "interleave":  ToolSpec("interleave", NO_CONTROL, 1, 128, lib="np"),
 }
 
 
@@ -144,9 +145,12 @@ class bl_handler:
         self.pf.rgb_selection = selection
         self.update_image()
 
-    def rgb_slider_handler(self, values, selection):
-        self.pf.rgb_sliders_lower_arr[selection] = values[0]
-        self.pf.rgb_sliders_upper_arr[selection] = values[1]
+    def rgb_slider_handler(self, vals, selection):
+        if type(vals) == tuple:
+            self.pf.rgb_sliders_lower_arr[selection] = vals[0]
+            self.pf.rgb_sliders_upper_arr[selection] = vals[1]
+        else:
+            self.pf.rgb_sliders_arr[selection] = int(float(vals))
         self.update_image()
 
     # ---------- files ----------

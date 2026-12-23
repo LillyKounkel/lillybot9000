@@ -100,37 +100,61 @@ class PhotoAppUi:
         self.frame_rgb_sliders = Frame(self.root)
         with group(self.frame_rgb_sliders) as parent:
             self.label_R_val = Label(parent, text="R", font=("Arial", 12))
-            self.label_R_val.grid(row=0, column=0)
-            self.slider_R = CTkRangeSlider(
+            self.rslider_R = CTkRangeSlider(
                         parent,
                         from_=1,
                         to=255,
                         width=250,
                         command=lambda vals: self.bl.rgb_slider_handler(vals, 0)
                     )
-            self.slider_R.grid(row=0, column=1)
 
             self.label_G_val = Label(parent, text="G", font=("Arial", 12))
-            self.label_G_val.grid(row=1, column=0)
-            self.slider_G = CTkRangeSlider(
+            self.rslider_G = CTkRangeSlider(
                         parent,
                         from_=1,
                         to=255,
                         width=250,
                         command=lambda vals: self.bl.rgb_slider_handler(vals, 1)
                     )
-            self.slider_G.grid(row=1, column=1)
 
             self.label_B_val = Label(parent, text="B", font=("Arial", 12))
-            self.label_B_val.grid(row=2, column=0)
-            self.slider_B = CTkRangeSlider(
+            self.rslider_B = CTkRangeSlider(
                         parent,
                         from_=1,
                         to=255,
                         width=250,
                         command=lambda vals: self.bl.rgb_slider_handler(vals, 2)
                     )
-            self.slider_B.grid(row=2, column=1)
+
+            self.slider_R = Scale(
+                parent,
+                from_=0,
+                to=255,
+                orient=HORIZONTAL,
+                label="R",
+                length=250,
+                command=lambda val: self.bl.rgb_slider_handler(val, 0)
+            )
+
+            self.slider_G = Scale(
+                parent,
+                from_=0,
+                to=255,
+                orient=HORIZONTAL,
+                label="G",
+                length=250,
+                command=lambda val: self.bl.rgb_slider_handler(val, 1)
+            )
+
+            self.slider_B = Scale(
+                parent,
+                from_=0,
+                to=255,
+                orient=HORIZONTAL,
+                label="B",
+                length=250,
+                command=lambda val: self.bl.rgb_slider_handler(val, 2)
+            )
 
 
 
@@ -184,8 +208,29 @@ class PhotoAppUi:
             self.label_edited_image.grid(row=1, column=1)   # I for image
             self.button_open_image.grid(row=2, column=1)    # o
 
-        if spec.rgb == True:
+        if spec.rgbr == True or spec.rgbs == True:
             self.frame_rgb_sliders.grid(row=3, column=0)
+
+            if spec.rgbr == True:
+                self.slider_R.grid_remove()
+                self.slider_G.grid_remove()
+                self.slider_B.grid_remove()
+                self.label_R_val.grid(row=0, column=0)
+                self.label_G_val.grid(row=1, column=0)
+                self.label_B_val.grid(row=2, column=0)
+                self.rslider_R.grid(row=0, column=1)
+                self.rslider_G.grid(row=1, column=1)
+                self.rslider_B.grid(row=2, column=1)
+            else:
+                self.label_R_val.grid_remove()
+                self.label_G_val.grid_remove()
+                self.label_B_val.grid_remove()
+                self.rslider_R.grid_remove()
+                self.rslider_G.grid_remove()
+                self.rslider_B.grid_remove()
+                self.slider_R.grid(row=0, column=0)
+                self.slider_G.grid(row=1, column=0)
+                self.slider_B.grid(row=2, column=0)
 
         if spec.remix:
             self.button_remix.grid(row=1, column=2)         # r

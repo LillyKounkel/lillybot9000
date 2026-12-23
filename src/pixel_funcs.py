@@ -1,6 +1,6 @@
 import numpy as np
 import random as rand
-from PIL import Image, ImageOps
+from PIL import Image
 
 class pf_handler:
     """
@@ -21,6 +21,7 @@ class pf_handler:
         self.image = None
         self.rgb_sliders_lower_arr = [0, 0, 0]
         self.rgb_sliders_upper_arr = [256, 256, 256]
+        self.rgb_sliders_arr = [0, 0, 0]
 
     # sigmoid over value x with modulator a
     @staticmethod
@@ -97,18 +98,12 @@ class pf_handler:
         return 255 - pIn
 
     def iso_channel(self, pixelmap):
-        # Map the channel to keep -> the indices of the two channels to zero out
-        # Index 0 = Red, Index 1 = Green, Index 2 = Blue
-        zero_out_map = {
-            "r": [1, 2],  # keep Red, zero Green and Blue
-            "g": [0, 2],  # keep Green, zero Red and Blue
-            "b": [0, 1],  # keep Blue, zero Red and Green
-        }
-        
-        # Set the other two channels to 0 across all rows (:) and columns (:)
-        pixelmap[:, :, zero_out_map[self.rgb_selection]] = 0
+        # Broadcast all 3 channels at once safely in int16
+        offset = np.array(self.rgb_sliders_arr, dtype=np.int16) - 255
+        pixelmap[:] = np.clip(pixelmap.astype(np.int16) + offset, 0, 255).astype(np.uint8)
         
         return Image.fromarray(pixelmap)
+
 
     def u_randfill(self, pixelmap):
         for c in range(3):  # 0 = Red, 1 = Green, 2 = Blue
@@ -129,8 +124,7 @@ class pf_handler:
 
     def u_randmove(self, pixelmap):  
         for c in range(3):  # 0 = Red, 1 = Green, 2 = Blue
-            noise = np.random.randint(-self.slider_val, self.slider_val+1, size=pixelmap[:, :, c].shape)
-            noise = noise * (self.rgb_sliders_arr[c] / 255)
+            noise = np.random.randint(-self.rgb_sliders_lower_arr[c], self.rgb_sliders_upper_arr[c]+1, size=pixelmap[:, :, c].shape)
             pixelmap[:, :, c] = np.clip(pixelmap[:, :, c].astype(np.int16) + noise, 0, 255).astype(np.uint8)
             
         return Image.fromarray(pixelmap)
@@ -145,25 +139,25 @@ class pf_handler:
         return  Image.fromarray(a.reshape(H, W, *rest))"""
 
     def deinterleave(self, a, n=2, b=1):
-        """Gather b x b blocks by (block_row % n, block_col % n) into n x n groups.
-        n = period of the pattern (in blocks), b = block size (in pixels).
-        Works for (H, W) or (H, W, C). H and W must be divisible by n * b."""
-        b = self.slider_val
+        b = int(self.slider_val)
+
+        if self.image is None:
+            self.image = Image.fromarray(a)
+
+        if b <= 0:
+            return self.image
+
         H, W = a.shape[:2]
         rest = a.shape[2:]
         if H % (n * b) or W % (n * b):
             return self.image
 
-        
-        # axes: (h, i, bh, w, j, bw, ...)
-        #   h/w   = which repeat of the pattern
-        #   i/j   = which block within the pattern (the thing we group by)
-        #   bh/bw = position inside the block
         a = a.reshape(H // (n * b), n, b, W // (n * b), n, b, *rest)
-        a = a.transpose(1, 0, 2, 4, 3, 5, *range(6, a.ndim))   # -> (i, h, bh, j, w, bw, ...)
+        a = a.transpose(1, 0, 2, 4, 3, 5, *range(6, a.ndim))
 
         self.image = Image.fromarray(a.reshape(H, W, *rest))
         return self.image
+
 
     def interleave(self, a, n=2):
         H, W = a.shape[:2]
